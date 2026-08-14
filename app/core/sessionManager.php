@@ -1,5 +1,6 @@
 <?php
 
+
 function initSession(){
     if (session_status()===PHP_SESSION_NONE) {
         session_start();
@@ -19,5 +20,5 @@ function unsetSession(string $key){
 }
 function destroySession(): void {
     session_unset();
-    session_destroy();
+    // session_destroy();
 }

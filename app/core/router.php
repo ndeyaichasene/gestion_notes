@@ -1,7 +1,11 @@
 <?php
 
 $routes = [
-    '/' => [
+     '/' => [
+        'controller' => 'auth',
+        'action' => 'login'
+    ],
+    '/note' => [
         'controller' => 'note',
         'action' => 'dashboard'
     ],
@@ -25,10 +29,14 @@ if ($route === null) {
     return;
 }
 
-// if (isset($route['method']) && $_SERVER['REQUEST_METHOD'] !== $route['method']) {
-//     header('Location: /');
-//     exit;
-// }
+if (
+    $uri !== '/login' &&
+    $uri !== '/' &&
+    (!isset($_SESSION['connexion']) || $_SESSION['connexion']['role_id'] != 1)
+) {
+    header('Location: /login');
+    exit;
+}
 
 $controller = $route['controller'];
 $action = $route['action'];

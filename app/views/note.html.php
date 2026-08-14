@@ -2,10 +2,14 @@
 $classes = $classes ?? [];
 $matieres = $matieres ?? [];
 $periodes = $periodes ?? [];
+$notesEleves = $notesEleves ?? [];
 $moyenneGeneral =  $moyenneGeneral ?? 0;
+$anneEnCours = $anneEnCours ?? '';
 $classeId = $classeId ?? 0;
 $matiereId = $matiereId ?? 0;
 $periodeId = $periodeId ?? 0;
+$user = getSession('connexion') ?? [];
+
 
 
 ?>
@@ -682,13 +686,13 @@ $periodeId = $periodeId ?? 0;
       <div class="user">
         <div class="avatar-user">FS</div>
         <div class="user-meta">
-          <div class="user-name">Fatou Sall</div>
-          <div class="user-role">Direction d'établissement</div>
+          <div class="user-name"><?= $user['nom'] . " " . $user['prenom']  ?></div>
+          <div class="user-role"><?= $user['nomrole'] ?></div>
         </div>
-        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
       </div>
+      <a href="http://localhost:8000/logout" style="text-decoration: none; background-color:red;" class="btn btn-primary" type="submit" form="formNotes" name="btnAction" value="enregistrer">
+                Deconnexion
+            </a>
     </div>
   </header>
 
@@ -718,7 +722,7 @@ $periodeId = $periodeId ?? 0;
       </div>
     </div>
 
-   <form method="POST" action="">
+   <form method="POST" action="http://localhost:8000/note">
 
     <div class="filters-card">
 
@@ -727,7 +731,7 @@ $periodeId = $periodeId ?? 0;
             <div class="select-wrap">
                 <select id="classe" name="classe_id">
                     <?php foreach ($classes as $classe): ?>
-                        <option value="<?= $classe['id'] ?>" <?= (int)$classeId === (int)$classe['id'] ? 'selected' : '' ?>><?= htmlspecialchars($classe['nomclasse']) ?></option>
+                        <option value="<?= $classe['id'] ?>"> <?= htmlspecialchars($classe['nomclasse']) ?></option>
                     <?php endforeach; ?>
                 </select>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -738,7 +742,7 @@ $periodeId = $periodeId ?? 0;
             <div class="select-wrap">
                 <select id="matiere" name="matiere_id">
                     <?php foreach ($matieres as $matiere): ?>
-                      <option value="<?= $matiere['id'] ?>"<?= (int)$matiereId === (int)$matiere['id'] ? 'selected' : '' ?>><?= htmlspecialchars($matiere['nommatiere']) ?></option>
+                      <option value="<?= $matiere['id'] ?>"><?= htmlspecialchars($matiere['nommatiere']) ?></option>
                     <?php endforeach; ?>
                 </select>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -750,7 +754,7 @@ $periodeId = $periodeId ?? 0;
             <div class="select-wrap">
                 <select id="periode" name="periode_id">
                     <?php foreach ($periodes as $periode): ?>
-                        <option value="<?= $periode['id'] ?>"<?= (int)$periodeId === (int)$periode['id'] ? 'selected' : '' ?>><?= htmlspecialchars($periode['nomperiode']) ?></option>
+                        <option value="<?= $periode['id'] ?>"><?= htmlspecialchars($periode['nomperiode']) ?></option>
                     <?php endforeach; ?>
                 </select>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -796,7 +800,25 @@ $periodeId = $periodeId ?? 0;
           </tr>
         </thead>
         <tbody id="tbody">
-          <!-- lignes générées par JS -->
+           <?php foreach ($notesEleves as $index => $note): ?>
+                        <tr>
+                            <td>
+                                <div class="eleve-cell">
+                                    <div class="idx"><?= $note["id"]  ?></div>
+                                    <div class="avatar"><?= $note["initiales"] ?></div>
+                                    <div>
+                                        <div class="eleve-name"><?= $note["nomcomplet"]  ?></div>
+                                        <div class="eleve-id"><?= $note["matricule"]  ?></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><input class="grade-input" type="number" min="0" max="20" step="0.5" value="<?= $note["devoir1"]  ?>" name="devoir1"></td>
+                            <td><input class="grade-input" type="number" min="0" max="20" step="0.5" value="<?= $note["devoir2"]  ?>" name="devoir2"></td>
+                            <td><input class="grade-input comp" type="number" min="0" max="20" step="0.5" value="<?= $note["composition"]  ?>" name="composition"></td>
+                            <td><span class="moyenne-val"><?= $note["moyenne"]  ?></span></td>
+                            <td><span class="pill"><span class="pdot"></span><?= $note["appreciation"]  ?></span></td>
+                        </tr>
+                    <?php endforeach ?>
         </tbody>
         <tfoot>
           <tr>

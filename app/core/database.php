@@ -10,6 +10,10 @@ function connexionDB():PDO{
             );
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
         $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+
+        if (!$pdo) {
+            throw new Exception("Erreur de connexion à la base de données");
+        }
     }
     return $pdo;
 }
